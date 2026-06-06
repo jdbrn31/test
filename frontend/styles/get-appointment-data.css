@@ -1,0 +1,30 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f5f5f5;
+}
+#appointments-form {
+  overflow-x: auto;
+}
+
+#appointments-form table {
+    min-width: 900px;
+    width: 100%;        /* ← add this */
+    padding: 1.5rem; 
+}
+#appointments-form table th {
+  white-space: nowrap;
+}
+#appointments-form table th,
+#appointments-form table td {
+  white-space: nowrap;
+}

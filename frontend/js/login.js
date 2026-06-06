@@ -51,6 +51,7 @@ const user_login = document.querySelector('#user_login')
 if (user_login) {
     user_login.addEventListener('submit', async (e) => {
         e.preventDefault()
+            
         try {
             const email = document.querySelector('#login_email').value
             const password = document.querySelector('#login_password').value
@@ -66,14 +67,21 @@ if (user_login) {
                 body: JSON.stringify({ email, password }),
                 credentials: 'include'
             })
+            const data = await response.json()
+            console.log('Login response:', data)
+            console.table(data)
+            localStorage.setItem('role', data.role)
+
 
             if (!response.ok) throw new Error(`Server error ${response.status}`)
-
-            const data = await response.json()
-
-            if (data.success) {
-    window.location.href = data.redirect  // trust the backend's redirect
-}
+            
+            
+           
+            if(data.success){
+                window.location.href = data.redirect
+            }
+            
+            
 
         } catch (error) {
             console.error('Login failed:', error)

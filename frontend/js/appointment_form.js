@@ -1,4 +1,11 @@
 const appointment_form = document.querySelector('#appointment-form')
+const profile = document.querySelector('#profileBtn')
+
+if(profile){
+    profile.addEventListener('click',()=>{
+        window.location.href = '../pages/profle.html'
+    })
+}
 
 if (appointment_form) {
     //DOCTOR AVAILABILITY
@@ -24,6 +31,10 @@ if (appointment_form) {
         {
             name: 'Dr. Patrick Cruz, DVM',
             availableDays: ['Wednesday', 'Sunday']
+        },
+        {
+            name: 'No preferred doctor',
+            availableDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
         }
     ]
 

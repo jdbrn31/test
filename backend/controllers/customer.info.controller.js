@@ -1,6 +1,7 @@
 const cus_save_info = require("../models/customer.info.model.js")
 
 const save_customer = async (req, res) => {
+    
     const { cus_fullname, cus_email, cus_age, cus_address, cus_contact } = req.body
     const user_id = req.user.id
 

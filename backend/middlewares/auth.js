@@ -5,47 +5,41 @@ const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
 
 // Verify logged-in user
 const verifyToken = (req, res, next) => {
-    console.log('cookies:', req.cookies)      
-    console.log('req.user before:', req.user)
-    // Read cookie
-    const token = req.cookies.token;
+    try {
+        const token = req.cookies.token;
 
-    // Token exists?
-    if (!token) {
-        return res.status(401).json({
-            success: false,
-            message: 'No token provided'
-        });
-    }
+        console.log('cookies:', req.cookies);
 
-    // Verify JWT
-    jwt.verify(token, JWT_SECRET_KEY, (err, decoded) => {
-
-        // Invalid or expired token
-        if (err) {
-
-            // Expired token
-            if (err.name === 'TokenExpiredError') {
-                return res.status(401).json({
-                    success: false,
-                    message: 'Token expired!'
-                });
-            }
-
+        if (!token) {
             return res.status(401).json({
                 success: false,
-                message: 'Invalid token'
+                message: 'No token provided'
             });
         }
 
-        // Save decoded payload
+        const decoded = jwt.verify(token, JWT_SECRET_KEY);
+        
+        console.log('decoded:', decoded);
+     
+
         req.user = decoded;
 
-        // Continue
         next();
-    });
-};
 
+    } catch (err) {
+        if (err.name === 'TokenExpiredError') {
+            return res.status(401).json({
+                success: false,
+                message: 'Token expired!'
+            });
+        }
+
+        return res.status(401).json({
+            success: false,
+            message: 'Invalid token'
+        });
+    }
+};
 // Verify admin role
 const verifyAdmin = (req, res, next) => {
 

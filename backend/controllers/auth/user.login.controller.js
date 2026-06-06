@@ -15,6 +15,7 @@ const login = async (req, res) => {
         }
 
         const { user } = result
+        
         const token = jwt.sign(
             { id: user.user_id, email: user.email, role: user.role },
             process.env.JWT_SECRET_KEY,
@@ -38,9 +39,17 @@ const login = async (req, res) => {
         }
 
         // CUSTOMER INFO EXISTS
+        if(user.role === 'admin'){
+            return res.status(200).json({
+            success: true,
+            redirect: '/pages/admin-dashboard.html',
+            role: user.role
+        })
+        }
         return res.status(200).json({
             success: true,
-            redirect: '/pages/main-page.html'
+            redirect: '/pages/main-page.html',
+            role: user.role
         })
 
     } catch (error) {

@@ -4,38 +4,52 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Customer Information</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/customer-information.css" />
 </head>
 <body>
 
   <div class="container">
-    <h1>Customer Information</h1>
-    <p class="subtitle">Please fill in all required fields.</p>
+
+    <div class="page-header">
+      <div class="page-header__icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="10" r="5" fill="currentColor" opacity="0.9"/>
+          <path d="M6 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Personal Information</h1>
+        <p class="subtitle">Please fill in all required fields.</p>
+      </div>
+    </div>
 
     <form id="cus_info_form" action="api/customer-info" method="post">
 
       <div class="form-group">
-        <label for="fullname">Full Name <span class="required">*</span></label>
+        <label for="cus_fullname">Full Name <span class="required">*</span></label>
         <input type="text" id="cus_fullname" name="fullname" placeholder="e.g. Juan dela Cruz" required />
       </div>
 
       <div class="form-group">
-        <label for="email">Email Address <span class="required">*</span></label>
+        <label for="cus_email">Email Address <span class="required">*</span></label>
         <input type="email" id="cus_email" name="email" placeholder="e.g. juan@email.com" required />
       </div>
 
       <div class="form-group">
-        <label for="age">Age <span class="required">*</span></label>
+        <label for="cus_age">Age <span class="required">*</span></label>
         <input type="number" id="cus_age" name="age" placeholder="e.g. 25" min="1" max="120" required />
       </div>
 
       <div class="form-group">
-        <label for="address">Address <span class="required">*</span></label>
+        <label for="cus_address">Address <span class="required">*</span></label>
         <textarea id="cus_address" name="address" rows="3" placeholder="e.g. 123 Rizal St., Quezon City" required></textarea>
       </div>
 
       <div class="form-group">
-        <label for="contact">Contact Number <span class="required">*</span></label>
+        <label for="cus_contact">Contact Number <span class="required">*</span></label>
         <input type="tel" id="cus_contact" name="contact" placeholder="e.g. 09XX-XXX-XXXX" required />
       </div>
 
@@ -55,6 +69,7 @@
 
     </form>
   </div>
+
   <script src="/js/customer-info.js"></script>
 </body>
 </html>

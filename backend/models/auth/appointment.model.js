@@ -55,7 +55,7 @@ const createAppointment = async (cus_id, appointment) => {
         service,
         date,
         time,
-        note
+        note || null
     ]
 
     // FIXED: destructure result

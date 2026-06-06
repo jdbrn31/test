@@ -1,54 +1,89 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
-        <link rel="stylesheet" href="../styles/login.css">
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawCare — Vet Appointments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
 
-        <!--LOGIN FORM PAGE-->
-        
-        <div class="container">
-            <div class="login_content" id="login_content">
-                <form class="login_container" action="/api/login" id="user_login" method="post">
-                <div class="form_group">
-                    <label for="email">Email:</label>
-                    <input type="email" name="email" id="login_email" placeholder="Enter your email...">
-                </div>
-                <div class="form_group">
-                    <label for="password">Password:</label>
-                    <input type="password" name="password" id="login_password" placeholder="Enter your password...">
-                </div>
-                <div class="form_group">
-                    <input type="submit" value="Login">
-                    <a href="#" id="show_register">Don't have account yet? click here to register!</a>
-                </div>
-            </form>
+    <div class="container">
 
-
-            <!--REGISTRATION FORM PAGE-->
-            <form class="register_container" action="/api/register" id="user_register" method="post">
-                <div class="form_group">
-                    <label for="email">Email:</label>
-                    <input type="email" name="email" id="register_email" placeholder="Enter your email...">
-                </div>
-                <div class="form_group">
-                    <label for="password">Password:</label>
-                    <input type="password" name="password" id="register_password" placeholder="Enter your password...">
-                </div>
-                <div class="form_group">
-                    <input type="submit" id="register_btn" value="Register">
-                    <a href="#" id="show_login">Already have an account.</a>
-                </div>
-            </form>
+        <div class="brand">
+            <div class="brand__icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="11" cy="8" rx="4" ry="5.5" fill="currentColor" opacity="0.9"/>
+                    <ellipse cx="25" cy="8" rx="4" ry="5.5" fill="currentColor" opacity="0.9"/>
+                    <ellipse cx="5" cy="18" rx="3.5" ry="4.5" fill="currentColor" opacity="0.7"/>
+                    <ellipse cx="31" cy="18" rx="3.5" ry="4.5" fill="currentColor" opacity="0.7"/>
+                    <path d="M18 14c-6.5 0-11 4-11 9 0 5.5 4.5 9 11 9s11-3.5 11-9c0-5-4.5-9-11-9z" fill="currentColor"/>
+                </svg>
             </div>
-            <button id="login_modal">Login</button>
+            <div class="brand__text">
+                <span class="brand__name">PawCare</span>
+                <span class="brand__tagline">Veterinary Appointments</span>
+            </div>
         </div>
-        
 
-        <script src="/js/login.js"></script>
-        <script src="/js/register.js"></script>
-    </body>
-    </html>
+        <div class="login_content" id="login_content">
+
+            <!-- LOGIN FORM -->
+            <form class="login_container" action="/api/login" id="user_login" method="post" novalidate>
+                <div class="form__header">
+                    <h1 class="form__title">Welcome back</h1>
+                    <p class="form__subtitle">Sign in to manage your pet's appointments</p>
+                </div>
+
+                <div class="form_group">
+                    <label for="login_email">Email address</label>
+                    <input type="email" name="email" id="login_email" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <div class="form_group">
+                    <label for="login_password">Password</label>
+                    <input type="password" name="password" id="login_password" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <div class="form_group form_group--actions">
+                    <input type="submit" value="Sign in">
+                    <a href="#" id="show_register" class="form__link">Don't have an account? <span>Register here</span></a>
+                </div>
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form class="register_container" action="/api/register" id="user_register" method="post" novalidate>
+                <div class="form__header">
+                    <h1 class="form__title">Create account</h1>
+                    <p class="form__subtitle">Join PawCare to book and manage appointments</p>
+                </div>
+
+                <div class="form_group">
+                    <label for="register_email">Email address</label>
+                    <input type="email" name="email" id="register_email" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <div class="form_group">
+                    <label for="register_password">Password</label>
+                    <input type="password" name="password" id="register_password" placeholder="Create a password" autocomplete="new-password">
+                </div>
+
+                <div class="form_group form_group--actions">
+                    <input type="submit" id="register_btn" value="Create account">
+                    <a href="#" id="show_login" class="form__link">Already have an account? <span>Sign in</span></a>
+                </div>
+            </form>
+
+        </div>
+
+        <button id="login_modal" class="modal-trigger" type="button">Sign in</button>
+
+    </div>
+
+    <script src="/js/login.js"></script>
+    <script src="/js/register.js"></script>
+</body>
+</html>

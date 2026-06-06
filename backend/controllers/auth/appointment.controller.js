@@ -24,7 +24,7 @@ try {
     } = req.body
 
     // 2. Validate required fields
-    if (!ownerName || !phone || !email || !petName || !petType || !doctor || !service || !date || !time || !note) {
+    if (!ownerName || !phone || !email || !petName || !petType || !doctor || !service || !date || !time) {
         return res.status(400).json({
             success: false,
             message: 'All fields are required!'
@@ -43,7 +43,7 @@ try {
     }
 
     if (!/^[0-9]+$/.test(phone)) {
-        alert('Invalid phone number it it should start in 9xxxxxxxxx')
+        
         return res.status(400).json({
             success: false,
             message: "Phone must contain numbers only"
@@ -51,7 +51,7 @@ try {
     }
 
     // 4. Business logic validation
-    const cus_id = req.user.cus_id
+    const cus_id = req.user.id
 
     const existingSlot = await checkSlot(doctor, date, time)
 
