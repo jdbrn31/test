@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (VERY IMPORTANT)
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings (optional)
+.vscode/
+
+# Build/cache (if you add later)
+dist/
+build/
+
+# Ignore npm lock backup files (optional)
+package-lock.json

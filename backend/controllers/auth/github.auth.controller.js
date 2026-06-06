@@ -83,7 +83,7 @@ const callback_handler = async (req, res) => {
 
         // 5. NOW check personal info (AFTER user exists)
         const rows = await github_get_personal_info(user[0].user_id);
-        console.log("USER ID:", req.user.id);
+        console.log("USER ID:", user[0].user_id);
         if (rows.length > 0) {
             return res.redirect('/pages/main-page.html');
         } else {
@@ -94,6 +94,8 @@ const callback_handler = async (req, res) => {
         console.error('OAuth error:', err);
         return res.status(500).send('OAuth error');
     }
+    console.log("CLIENT ID:", process.env.GITHUB_CLIENT_ID)
+console.log("CALLBACK:", process.env.GITHUB_CALLBACK_URL)
 };
 module.exports = {
     github_login_controller,

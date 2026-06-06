@@ -40,6 +40,7 @@ app.use(
         }
     })
 )
+console.log("SESSION_SECRET:", process.env.SESSION_SECRET_KEY)
 
 app.use(userRoutes)
 app.use('/api', customerRoutes)
