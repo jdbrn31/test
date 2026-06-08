@@ -3,6 +3,7 @@ const path = require('path')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const session = require('express-session')
+const helmet = require('helmet')
 require('dotenv').config()
 
 const userRoutes = require('./backend/routes/user.routes.js')
@@ -21,11 +22,20 @@ const githubOauthLoginRoute = require('./backend/routes/github.auth.route.js')
 
 
 const app = express()
+app.set('trust proxy', 1)
 
-app.use(cors({ origin: 'http://localhost:8080', credentials: true }))
+app.use(cors({
+    origin: [
+        'http://localhost:8080',
+        'https://occupations-overcome-toilet-concerts.trycloudflare.com'
+    ],
+    credentials: true
+}));
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(cookieParser())
+app.use(helmet())
+
 
 app.use(
     session({
@@ -40,6 +50,7 @@ app.use(
         }
     })
 )
+
 console.log("SESSION_SECRET:", process.env.SESSION_SECRET_KEY)
 
 app.use(userRoutes)

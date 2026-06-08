@@ -46,10 +46,10 @@ const createAppointment = async (cus_id, appointment) => {
 
     const values = [
         cus_id,
-        ownerName,
-        phone,
-        email,
-        petName,
+        ownerName.trim(),
+        phone.trim(),
+        email.trim(),
+        petName.trim(),
         petType,
         doctor,
         service,
@@ -64,4 +64,13 @@ const createAppointment = async (cus_id, appointment) => {
     return result
 }
 
-module.exports = { createAppointment, checkSlot }
+async function getCustomerByUserId(user_id) {
+    const [rows] = await db.query(
+        'SELECT cus_id FROM cus_info WHERE user_id = ?',
+        [user_id]
+    )
+
+    return rows
+}
+
+module.exports = { createAppointment, checkSlot, getCustomerByUserId }

@@ -2,9 +2,10 @@ const db = require('../../config/db')
 const bcrypt = require('bcrypt')
 
 const user_login = async ({ email, password }) => {
+    
     const [result] = await db.query(
         `SELECT * FROM user_acc WHERE email = ?`,
-        [email]
+        [email.trim()]
     )
 
     if (result.length === 0) {

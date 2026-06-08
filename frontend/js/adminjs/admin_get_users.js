@@ -3,7 +3,7 @@ const users_table = document.querySelector('#users_table');
 
 if (admin_users_table_form) {
     const loadUsers = async () => {
-        const BASEURL = 'http://localhost:8080/api/get-all-users';
+        const BASEURL = '/api/get-all-users';
         users_table.innerHTML = `
             <tr class="empty-row">
                 <td colspan="11">Loading users...</td>

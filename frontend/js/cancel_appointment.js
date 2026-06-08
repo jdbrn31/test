@@ -5,7 +5,7 @@ document.addEventListener('click', async (e) => {
     if (!btn) return
 
     const appointmentId = btn.dataset.id
-    const BASEURL = `http://localhost:8080/api/cancel-appointment/${appointmentId}`
+    const BASEURL = `/api/cancel-appointment/${appointmentId}`
             
     try {
         const response = await fetch(BASEURL,{

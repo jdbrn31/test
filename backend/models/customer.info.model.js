@@ -31,11 +31,11 @@ const cus_save_info = async (data, user_id) => {
         // ✅ Pass values as an array, not an object
         const [result] = await db.execute(sql, [
     user_id,
-    data.cus_fullname,
-    data.cus_email,
-    data.cus_age,
-    data.cus_address,
-    data.cus_contact
+    data.cus_fullname.trim(),
+    data.cus_email.trim(),
+    data.cus_age.trim(),
+    data.cus_address.trim(),
+    data.cus_contact.trim()
 ])
 
         return {

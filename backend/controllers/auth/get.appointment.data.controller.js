@@ -2,6 +2,7 @@ const { get_data_model } = require('../../models/auth/get.appointment.data.js')
 
 const get_appointment_data_handler = async (req, res) => {
     try {
+        console.log('req.user:', req.user)
         const user_id = req.user.id
         const appointments = await get_data_model(user_id)
 

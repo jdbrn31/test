@@ -2,7 +2,7 @@ const new_password_form = document.querySelector('#new-password-form')
 
 if(new_password_form){
 
-    const BASEURL = 'http://localhost:8080/api/confirm-password'
+    const BASEURL = '/api/confirm-password'
     new_password_form.addEventListener('submit', async (e)=>{
         e.preventDefault()
         

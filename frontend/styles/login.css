@@ -1,9 +1,3 @@
-/* =========================================
-   PawCare — Login & Register Styles
-   login.css
-   ========================================= */
-
-/* --- Reset & Base --- */
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -41,6 +35,7 @@
 
 html, body {
     min-height: 100%;
+    min-height: 100dvh;
 }
 
 body {
@@ -50,6 +45,7 @@ body {
         radial-gradient(ellipse at 20% 10%, rgba(74, 124, 89, 0.06) 0%, transparent 60%),
         radial-gradient(ellipse at 80% 90%, rgba(143, 168, 130, 0.08) 0%, transparent 60%);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -65,7 +61,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 2rem;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 /* --- Brand --- */
@@ -184,7 +183,8 @@ body {
 
 /* --- Inputs --- */
 .form_group input[type="email"],
-.form_group input[type="password"] {
+.form_group input[type="password"],
+.form_group input[type="text"] {
     width: 100%;
     height: 46px;
     padding: 0 14px;
@@ -202,18 +202,21 @@ body {
 }
 
 .form_group input[type="email"]::placeholder,
-.form_group input[type="password"]::placeholder {
+.form_group input[type="password"]::placeholder,
+.form_group input[type="text"]::placeholder {
     color: var(--clr-placeholder);
     font-weight: 300;
 }
 
 .form_group input[type="email"]:hover,
-.form_group input[type="password"]:hover {
+.form_group input[type="password"]:hover,
+.form_group input[type="text"]:hover {
     border-color: #c5bfb7;
 }
 
 .form_group input[type="email"]:focus,
-.form_group input[type="password"]:focus {
+.form_group input[type="password"]:focus,
+.form_group input[type="text"]:focus {
     border-color: var(--clr-border-focus);
     box-shadow: 0 0 0 3px rgba(143, 168, 130, 0.18);
 }
@@ -317,11 +320,127 @@ body {
     background: linear-gradient(90deg, var(--clr-primary-lt), rgba(143, 168, 130, 0.3) 50%, var(--clr-primary-lt));
 }
 
+/* --- Form hint (password rules) --- */
+.form__hint {
+    font-size: 0.75rem;
+    color: #e05252;
+    line-height: 1.6;
+    padding-left: 1.25rem;
+    list-style-position: outside;
+    margin-left: 0.5rem;
+}
+
+.form__hint li {
+    list-style-type: disc;
+    color: #e05252;
+}
+
+.form__hint code {
+    font-family: monospace;
+    font-size: 0.72rem;
+    color: #e05252;
+    letter-spacing: 0.03em;
+}
+
+/* --- Divider (or) --- */
+.form__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--clr-placeholder);
+    font-size: 0.8rem;
+    font-family: var(--font-body);
+}
+
+.form__divider::before,
+.form__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--clr-border);
+}
+
+/* --- GitHub button --- */
+.btn--github {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 20px;
+    background: #24292e;
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-family: var(--font-body);
+    letter-spacing: 0.01em;
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.btn--github:hover {
+    background: #1a1f24;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Password toggle ── */
+
+.password__wrapper {
+    position: relative;
+}
+
+/* Single input; right padding so text clears the button */
+.password__field {
+    padding-right: 70px !important;
+}
+
+/* Toggle button sits inside the input on the right */
+.password__toggle-label {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--clr-muted);
+    user-select: none;
+    transition: color var(--transition);
+    padding: 0;
+}
+
+.password__toggle-label:hover {
+    color: var(--clr-primary);
+}
+
+/* Default: show "Show", hide "Hide" */
+.password__toggle-label--hide {
+    display: none;
+}
+
+/* When JS adds .is-showing: swap the spans */
+.password__toggle-label.is-showing .password__toggle-label--show {
+    display: none;
+}
+
+.password__toggle-label.is-showing .password__toggle-label--hide {
+    display: inline;
+}
+
 /* --- Responsive --- */
 @media (max-width: 480px) {
     body {
         padding: 1.5rem 1rem;
-        align-items: flex-start;
+        align-items: center;
+    }
+
+    .container {
+        min-height: 100vh;
+        min-height: 100dvh;
+        justify-content: center;
     }
 
     .login_container,

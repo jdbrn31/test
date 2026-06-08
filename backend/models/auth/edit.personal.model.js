@@ -10,11 +10,11 @@ const edit_personal = async ({cus_id,fullname,email,age,contact,address}) =>{
     WHERE cus_id = ?`
 
     const values = [
-        fullname,
-        email,
-        age,
-        contact,
-        address,
+        fullname.trim(),
+        email.trim(),
+        age.trim(),
+        contact.trim(),
+        address.trim(),
         cus_id
     ]
 

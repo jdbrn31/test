@@ -119,7 +119,7 @@ if (appointment_form) {
         }
 
         try {
-            const response = await fetch('http://localhost:8080/api/appointment-submit', {
+            const response = await fetch('/api/appointment-submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
@@ -153,6 +153,8 @@ if (appointment_form) {
             }
 
             alert('Appointment submitted successfully!')
+            appointment_form.reset()
+            window.location.href = '/pages/profle.html'
             console.log(data)
 
         } catch (error) {

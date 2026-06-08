@@ -20,13 +20,13 @@ if (user_register) {
             }
 
             // Password validation
-            const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,}$/
+            const passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*()[\]{},.])[a-zA-Z0-9!@#$%^&*()\[\]{},\.]{8,}$/
             if (!passwordRegex.test(password)) {
                 alert('Password must be at least 8 characters and include a number and special character.')
                 return
             }
 
-            const response = await fetch('http://localhost:8080/api/register', {
+            const response = await fetch('/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })

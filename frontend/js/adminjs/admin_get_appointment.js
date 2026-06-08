@@ -8,7 +8,7 @@ if(admin_get_appointment_table_form){
             </tr>
         `;
         try {
-            const BASEURL = 'http://localhost:8080/api/admin-get-appointment-table'
+            const BASEURL = '/api/admin-get-appointment-table'
 
             const response = await fetch(BASEURL, {
                 method: 'GET',

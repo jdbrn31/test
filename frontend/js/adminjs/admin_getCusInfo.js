@@ -2,7 +2,7 @@ const admin_customers_table_form = document.querySelector('#admin-customers-tabl
 const customers_table = document.querySelector('#customers-table')
 if(admin_customers_table_form){
     const loadCustomers = async () =>{
-        const BASEURL = 'http://localhost:8080/api/admin-get-all-customer-info'
+        const BASEURL = '/api/admin-get-all-customer-info'
 
         customers_table.innerHTML = `
             <tr class="empty-row">

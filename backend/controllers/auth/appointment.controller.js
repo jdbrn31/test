@@ -1,7 +1,7 @@
 // ===============================
 // CREATE APPOINTMENT CONTROLLER
 // ===============================
-const { createAppointment, checkSlot } =
+const { createAppointment, checkSlot, getCustomerByUserId } =
 require('../../models/auth/appointment.model.js')
 
 // 1. Receive request from client
@@ -50,8 +50,19 @@ try {
         })
     }
 
+    const user_id = req.user.id
+
+const customer = await getCustomerByUserId(user_id)
+
+if (customer.length === 0) {
+    return res.status(400).json({
+        success: false,
+        message: 'Customer profile not found'
+    })
+}
+
     // 4. Business logic validation
-    const cus_id = req.user.id
+    const cus_id = customer[0].cus_id
 
     const existingSlot = await checkSlot(doctor, date, time)
 

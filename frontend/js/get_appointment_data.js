@@ -1,7 +1,7 @@
 const appointments_form = document.querySelector('#appointments-form');
 
 if (appointments_form) {
-  const BASEURL = 'http://localhost:8080/api/get-appointment-data';
+  const BASEURL = '/api/get-appointment-data';
   const tbody = appointments_form.querySelector('tbody');
 
   // ✅ Event listener registered ONCE, outside loadAppointments
@@ -18,7 +18,7 @@ if (appointments_form) {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/cancel-appointment/${appointmentId}`,
+        `/api/cancel-appointment/${appointmentId}`,
         {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
@@ -114,7 +114,7 @@ if (appointments_form) {
       console.error('Failed to load appointments:', error);
       tbody.innerHTML = `
         <tr class="error-row">
-          <td colspan="11">Failed to load appointments. Please try again.</td>
+          <td colspan="11">No appointments found.</td>
         </tr>`;
     }
   };

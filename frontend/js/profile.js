@@ -21,7 +21,7 @@ if(personal_information){
         }
 
         try {
-            const BASEURL = `http://localhost:8080/api/profile`
+            const BASEURL = `/api/profile`
 
             const response = await fetch(BASEURL,{
                 method: 'PUT',

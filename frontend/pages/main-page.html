@@ -164,7 +164,7 @@
             <div class="doctor-card__info">
               <div class="doctor-card__info-row"><span>🎓</span> UST College of Veterinary Medicine</div>
               <div class="doctor-card__info-row"><span>📋</span> 14 years experience</div>
-              <div class="doctor-card__info-row"><span>🐶</span> Dogs, Cats, Rabbits</div>
+              
             </div>
             <div class="doctor-card__available">
               <span class="dot"></span> Available Mon–Fri
@@ -185,7 +185,7 @@
             <div class="doctor-card__info">
               <div class="doctor-card__info-row"><span>🎓</span> UP Los Baños — CVMBS</div>
               <div class="doctor-card__info-row"><span>📋</span> 10 years experience</div>
-              <div class="doctor-card__info-row"><span>🐕</span> Dogs, Cats, Exotic Birds</div>
+              
             </div>
             <div class="doctor-card__available">
               <span class="dot"></span> Available Tue, Thu, Sat
@@ -206,7 +206,7 @@
             <div class="doctor-card__info">
               <div class="doctor-card__info-row"><span>🎓</span> Ateneo de Davao University</div>
               <div class="doctor-card__info-row"><span>📋</span> 8 years experience</div>
-              <div class="doctor-card__info-row"><span>🦜</span> Birds, Reptiles, Guinea Pigs</div>
+              
             </div>
             <div class="doctor-card__available">
               <span class="dot"></span> Available Mon, Wed, Fri
@@ -227,7 +227,6 @@
             <div class="doctor-card__info">
               <div class="doctor-card__info-row"><span>🎓</span> Central Luzon State University</div>
               <div class="doctor-card__info-row"><span>📋</span> 6 years experience</div>
-              <div class="doctor-card__info-row"><span>🐈</span> Cats, Dogs, Small Mammals</div>
             </div>
             <div class="doctor-card__available">
               <span class="dot"></span> Available Wed–Sun
@@ -293,7 +292,7 @@
             </div>
             <div class="form-group">
               <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" />
+              <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" minlength="11" />
             </div>
             <div class="form-group form-group--full">
               <label for="email">Email Address</label>
@@ -302,6 +301,16 @@
             <div class="form-group">
               <label for="pet-name">Pet's Name</label>
               <input type="text" id="pet-name" placeholder="e.g. Buddy" />
+            </div>
+            <div class="form-group">
+              <label for="date">Preferred Date</label>
+              <input type="date" id="date" />
+            </div>
+            <div class="form-group">
+              <label for="time">Preferred Time</label>
+              <select id="time">
+                <option value="" disabled selected>Select time</option>
+              </select>
             </div>
             <div class="form-group">
               <label for="pet-type">Type of Pet</label>
@@ -332,16 +341,6 @@
                 <option>Laboratory / Diagnostics</option>
                 <option>Emergency</option>
                 <option>Follow-up Visit</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="date">Preferred Date</label>
-              <input type="date" id="date" />
-            </div>
-            <div class="form-group">
-              <label for="time">Preferred Time</label>
-              <select id="time">
-                <option value="" disabled selected>Select time</option>
               </select>
             </div>
             <div class="form-group form-group--full">
@@ -403,7 +402,7 @@
         <div class="contact__map-icon">🗺️</div>
         <h3>PawCare Veterinary Clinic</h3>
         <p>142 Mahogany Street, Brgy. San Antonio<br>Pasig City, Metro Manila<br>Philippines 1600</p>
-        <a href="https://www.google.com/maps/place/Mercy's+Cafe/@14.5443819,121.1892163,20.5z/data=!4m6!3m5!1s0x3397c10009906c35:0xa3848391f00afee9!8m2!3d14.5445454!4d121.1894184!16s%2Fg%2F11y23zmcbl?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn btn--outline" style="color:#b8dac3;border-color:rgba(184,218,195,0.4);justify-content:center;width:100%;">
+        <a href="https://www.google.com/maps/place/San+Antonio,+Pasig,+Metro+Manila/@14.5856972,121.0532667,16.25z/data=!4m6!3m5!1s0x3397c8143cc45799:0x8a5e7d2be6b91791!8m2!3d14.5827072!4d121.0614584!16s%2Fm%2F011lgxqy?entry=ttu&g_ep=EgoyMDI2MDYwMS4wIKXMDSoASAFQAw%3D%3D">
           📌 Open in Google Maps
         </a>
         <div class="contact__hours">

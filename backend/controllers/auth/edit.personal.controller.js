@@ -35,7 +35,7 @@
     // 4. Validate customer ID
     //    IF cus_id is missing or invalid
     //        RETURN response 400 (Bad Request)
-            if(!cus_id){
+            if(!user_id){
                 return res.status(400).json({
                     success: false,
                     message: 'Invalid ID'

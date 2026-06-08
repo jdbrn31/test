@@ -14,6 +14,7 @@ if (login_modal) {
         modal.classList.add('open_login')
         login_container.classList.remove('hide_login')
         register_container.classList.remove('open_register')
+        login_modal.style.display = 'none'
     })
 }
 
@@ -53,7 +54,7 @@ if (user_login) {
         e.preventDefault()
             
         try {
-            const email = document.querySelector('#login_email').value
+            const email = document.querySelector('#login_email').value.toLowerCase().trim()
             const password = document.querySelector('#login_password').value
 
             if (!email || !password) {
@@ -61,7 +62,7 @@ if (user_login) {
                 return
             }
 
-            const response = await fetch('http://localhost:8080/api/login', {
+            const response = await fetch('/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password }),
@@ -94,7 +95,7 @@ if (user_login) {
 // =====================
 async function checkCustomerInfo(userId) {
     try {
-        const response = await fetch(`http://localhost:8080/api/customer/info/${userId}`, {
+        const response = await fetch(`/api/customer/info/${userId}`, {
             credentials: 'include'
         })
 

@@ -15,7 +15,7 @@ if (customer_info) {
                 return
             }
 
-            const response = await fetch('http://localhost:8080/api/customer/save-customer', {
+            const response = await fetch('/api/customer/save-customer', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
