@@ -7,7 +7,6 @@ const {use_old_password_handler} = require('./change.password.controller.js')
 const {new_password_handler} = require('./new.password.controller.js')
 const {cancel_booking_handler} = require('./cancel.booking.controller.js')
 const {admin_getUsers_handler} = require('./admin.getUsers.controller.js')
-const {admin_get_cus_info_handler} = require('./admin.getCusInfo.controller.js')
 const {admin_get_appointment_handler} = require('./admin.get.appointment.controller.js')
 
 module.exports = { 
@@ -20,6 +19,5 @@ module.exports = {
     new_password_handler,
     cancel_booking_handler,
     admin_getUsers_handler,
-    admin_get_cus_info_handler,
     admin_get_appointment_handler
 }

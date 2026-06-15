@@ -4,6 +4,15 @@
     padding: 0;
 }
 
+.login_container::before,
+.register_container::before {
+    content: '';
+    display: block;
+    height: 4px;
+    margin: -2.5rem -2.25rem 0;  /* bleed to edges */
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: linear-gradient(90deg, var(--clr-primary-lt), rgba(143, 168, 130, 0.3) 50%, var(--clr-primary-lt));
+}
 :root {
     --clr-bg:         #f7f4ef;
     --clr-surface:    #ffffff;
@@ -122,8 +131,14 @@ body {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    
+    /* ✅ add card styling */
+    background: var(--clr-surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--clr-border);
+    width: 100%;
 }
-
 /* --- Modal visibility — controlled by your JS classes --- */
 .login_content {
     display: none;

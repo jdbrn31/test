@@ -29,15 +29,7 @@ const login = async (req, res) => {
             maxAge: 60 * 60 * 1000
         })
 
-        const emailExist = await checkCustomerInfo(user.user_id)
-
-        if (!emailExist) {
-            return res.status(200).json({
-                success: true,
-                redirect: '/pages/customer-information.html'
-            })
-        }
-
+        
         // CUSTOMER INFO EXISTS
         if(user.role === 'admin'){
             return res.status(200).json({
@@ -49,7 +41,8 @@ const login = async (req, res) => {
         return res.status(200).json({
             success: true,
             redirect: '/pages/main-page.html',
-            role: user.role
+            role: user.role,
+            email: user.email
         })
 
     } catch (error) {

@@ -870,10 +870,6 @@ a  { text-decoration: none; color: inherit; }
   }
 }
 
-@media (max-width: 600px) {
-  .nav__actions .btn {
-    display: none;
-  }
 
   .services__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -906,4 +902,34 @@ a  { text-decoration: none; color: inherit; }
   .contact  { padding: 60px 0; }
 
   .appt-form { padding: 1.5rem; }
+.appt-form-wrapper {
+    position: relative;
+}
+
+#apptOverlay {
+    display: none;
+}
+
+#apptOverlay.is-visible {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.3);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+#apptOverlay p {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    background: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
 }

@@ -5,7 +5,6 @@ const {verifyToken }= require("../middlewares/auth.js")
 const router = express.Router()
 
 router.get('/get-appointment-data', verifyToken, get_appointment_data_handler)
-console.log("✅ getAppointmentDataRoutes LOADED");
-console.log("🔥 getAppointmentDataRoutes FILE LOADED")
+console.log("get appointment ROUTE HIT")
 
 module.exports = router

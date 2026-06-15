@@ -20,3 +20,4 @@ logoutBtn.addEventListener('click', async (e) => {
         console.error('Logout error:', error)
     }
 })
+

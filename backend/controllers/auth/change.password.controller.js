@@ -3,8 +3,7 @@ const bcrypt = require('bcrypt')
 
 const use_old_password_handler = async (req, res) => {
 
-    console.log('🔥 CONTROLLER HIT')
-    console.log('req.user:', req.user)
+    console.log('CONTROLLER HIT')
 
     const { password } = req.body
     const user_id = req.user.id

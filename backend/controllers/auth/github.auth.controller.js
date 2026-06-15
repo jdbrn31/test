@@ -86,8 +86,6 @@ const callback_handler = async (req, res) => {
         console.log("USER ID:", user[0].user_id);
         if (rows.length > 0) {
             return res.redirect('/pages/main-page.html');
-        } else {
-            return res.redirect('/pages/customer-information.html');
         }
 
     } catch (err) {
@@ -95,9 +93,40 @@ const callback_handler = async (req, res) => {
         return res.status(500).send('OAuth error');
     }
     console.log("CLIENT ID:", process.env.GITHUB_CLIENT_ID)
-console.log("CALLBACK:", process.env.GITHUB_CALLBACK_URL)
+    console.log("CALLBACK:", process.env.GITHUB_CALLBACK_URL)
 };
+
+
+/* <---------Check Auth (session check)---------> */
+const check_auth = (req, res) => {
+    console.log('Cookies received:', req.cookies)
+    const token = req.cookies.token
+
+    if (!token) {
+        console.log('No token cookie found')
+        return res.status(401).json({ success: false, message: 'No token provided' })
+    }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
+        console.log('Decoded:', decoded)
+        return res.json({
+            success: true,
+            user: {
+                id: decoded.id,
+                email: decoded.email || null,
+                role: decoded.role
+            }
+        })
+    } catch (err) {
+        console.log('JWT verify error:', err.message)
+        return res.status(401).json({ success: false, message: 'Invalid or expired token' })
+    }
+}
+
+
 module.exports = {
     github_login_controller,
     callback_handler,
+    check_auth,
 }

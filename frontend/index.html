@@ -13,16 +13,6 @@
 
     <div class="container">
 
-        <div class="brand">
-            <div class="brand__icon" aria-hidden="true">🐾</div>
-            <div class="brand__text">
-                <span class="brand__name">PawCare</span>
-                <span class="brand__tagline">Veterinary Appointments</span>
-            </div>
-        </div>
-
-        <div class="login_content" id="login_content">
-
             <!-- LOGIN FORM -->
             <form class="login_container" action="/api/login" id="user_login" method="post" novalidate>
                 <div class="form__header">
@@ -51,7 +41,7 @@
                 <div class="form_group form_group--actions">
                     <input type="submit" value="Sign in">
                     <div class="form__divider"><span>or</span></div>
-                    <a href="/api/auth/github" class="btn--github">Continue with GitHub</a>
+                    <a href="/api/auth/github/login" class="btn--github">Continue with GitHub</a>
                     <a href="#" id="show_register" class="form__link">Don't have an account? <span>Register here</span></a>
                 </div>
             </form>
@@ -76,10 +66,10 @@
                     </ul>
                     <div class="password__wrapper">
                         <input type="password" name="password" id="register_password"
-                               class="password__field"
-                               placeholder="Create a password" autocomplete="new-password"
-                               required minlength="8"
-                               title="Password must be at least 8 characters long and include at least one number and one special character">
+                                class="password__field"
+                                placeholder="Create a password" autocomplete="new-password"
+                                required minlength="8"
+                                title="Password must be at least 8 characters long and include at least one number and one special character">
                         <button type="button" class="password__toggle-label" data-target="register_password">
                             <span class="password__toggle-label--show">👁 Show</span>
                             <span class="password__toggle-label--hide">🙈 Hide</span>
@@ -97,12 +87,12 @@
 
         </div>
 
-        <button id="login_modal" class="modal-trigger" type="button">Sign in</button>
 
     </div>
 
     <script src="/js/login.js"></script>
     <script src="/js/register.js"></script>
     <script src="/js/togglePassword.js"></script>
+    <script src='/js/auth.js'></script>
 </body>
 </html>

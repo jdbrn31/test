@@ -8,14 +8,11 @@ if(localStorage.getItem('role') !== 'admin'){
 if(personal_information){
     personal_information.addEventListener('submit', async (e) =>{
         e.preventDefault()
-        const fullname = document.querySelector('#fullname').value
+        const username = document.querySelector('#username').value
         const email = document.querySelector('#email').value
-        const age = document.querySelector('#age').value
-        const contact = document.querySelector('#contact').value
-        const address = document.querySelector('#address').value
 
         //VALIDATION
-        if(!fullname || !email || !age || !contact || !address){
+        if(!username || !email){
             alert('All field are required!')
             return 
         }
@@ -28,11 +25,8 @@ if(personal_information){
                 headers: {'Content-type' : 'application/json'},
                 credentials: 'include',
                 body: JSON.stringify({
-                        fullname: fullname,
-                        email: email,
-                        age: age,
-                        contact: contact,
-                        address: address
+                        username: username,
+                        email: email
                 })
             })
 
@@ -44,16 +38,10 @@ if(personal_information){
     })
 }
 
-
-
-
 // 1. DOM elements at the top
 const edit_personal_form = document.querySelector('#edit-personal-form')
-const fullname = document.querySelector('#fullname')
+const username = document.querySelector('#username')
 const email = document.querySelector('#email')
-const age = document.querySelector('#age')
-const contact = document.querySelector('#contact')
-const address = document.querySelector('#address')
 
 // 2. Fetch and populate fields from DB
 const loadPersonalInfo = async () => {
@@ -66,25 +54,22 @@ const loadPersonalInfo = async () => {
             credentials: 'include'
         })
 
-        
         console.log('Status:', response.status) 
         const result = await response.json()
         console.log('Result:', result)     
 
         if (result.success) {
             const user = result.data[0]
-            fullname.value = user.cus_fullname
-            email.value    = user.cus_email
-            age.value      = user.cus_age
-            contact.value  = user.cus_contact
-            address.value  = user.cus_address
 
-            sidebar_name.textContent = user.cus_fullname
-            sidebar_email.textContent = user.cus_email
-            sidebar_avatar.textContent = user.cus_fullname.charAt(0)
+            console.log('user object:', user)
+            username.value = user.username
+            email.value    = user.email
+
+            sidebar_name.textContent = user.username || user.email
+            sidebar_email.textContent = user.email
+            sidebar_avatar.textContent = user.username.charAt(0).toUpperCase()
         }
-    
-            
+
     } catch (error) {
         console.error('Failed to load personal info:', error)
     }
@@ -96,8 +81,8 @@ loadPersonalInfo() // 3. Call it on page load
 edit_personal_form.addEventListener('click', async (e) => {
     e.preventDefault()
 
-    const fields = [fullname, email, age, contact, address]
+    const fields = [username, email]
     fields.forEach(field => {
-        field.removeAttribute('readonly') // ✅ unlock for editing
+        field.removeAttribute('readonly') // unlock for editing
     })
 })

@@ -74,7 +74,7 @@ if (customer.length === 0) {
         })
     }
 
-    // ✅ create appointment
+    // create appointment
     const result = await createAppointment(cus_id, {
         ownerName,
         phone,

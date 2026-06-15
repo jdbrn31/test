@@ -1,6 +1,21 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const signIn = document.querySelector('#signinBtn')
+    if (signIn) {
+        const role = localStorage.getItem('role')
+        if (role) {
+            signIn.style.display = 'none'
+        }
+        
+    }
+    if (window.location.hash === '#login') {
+        document.querySelector('#login_modal')?.click()
+    }
+})
+
 // =====================
 // MODAL UI LOGIC
 // =====================
+
 const login_modal = document.querySelector('#login_modal')
 const show_register = document.querySelector('#show_register')
 const modal = document.querySelector('#login_content')
@@ -19,10 +34,10 @@ if (login_modal) {
 }
 
 if (show_login) {
-    show_login.addEventListener('click', () => {
-        modal.classList.add('open_login')
-        login_container.classList.remove('hide_login')
-        register_container.classList.remove('open_register')
+    show_login.addEventListener('click', (e) => {
+        e.preventDefault()
+        document.querySelector('.register_container').style.display = 'none'
+        document.querySelector('.login_container').style.display = 'flex'
     })
 }
 
@@ -39,8 +54,8 @@ if (container) {
 if (show_register) {
     show_register.addEventListener('click', (e) => {
         e.preventDefault()
-        login_container.classList.add('hide_login')
-        register_container.classList.add('open_register')
+        document.querySelector('.login_container').style.display = 'none'
+        document.querySelector('.register_container').style.display = 'flex'
     })
 }
 
@@ -72,18 +87,18 @@ if (user_login) {
             console.log('Login response:', data)
             console.table(data)
             localStorage.setItem('role', data.role)
+            localStorage.setItem('email', data.email)
 
 
             if (!response.ok) throw new Error(`Server error ${response.status}`)
+            const signIn = document.querySelector('#signinBtn')
             
+           
             
            
             if(data.success){
                 window.location.href = data.redirect
             }
-            
-            
-
         } catch (error) {
             console.error('Login failed:', error)
         }

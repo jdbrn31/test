@@ -4,7 +4,7 @@ if (appointments_form) {
   const BASEURL = '/api/get-appointment-data';
   const tbody = appointments_form.querySelector('tbody');
 
-  // ✅ Event listener registered ONCE, outside loadAppointments
+  // Event listener registered ONCE, outside loadAppointments
   tbody.addEventListener('click', async (e) => {
     const btn = e.target.closest('.cancel-button');
     if (!btn) return;
@@ -28,7 +28,7 @@ if (appointments_form) {
 
       if (!response.ok) throw new Error(`Server error: ${response.status}`);
 
-      // ✅ Remove the row visually after successful cancellation
+      // Remove the row visually after successful cancellation
       btn.closest('tr').remove();
 
     } catch (error) {

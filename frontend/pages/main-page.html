@@ -8,10 +8,7 @@
 </head>
 <body>
 
-  <!-- ══════════════════════════════════════════
-       NAV
-  ══════════════════════════════════════════ -->
- <header class="nav">
+  <!-- ══════════════════════════════════════════NAV══════════════════════════════════════════ --><header class="nav">
   <div class="container nav__inner">
     <a href="#" class="nav__logo">
       <div class="nav__logo-icon">🐾</div>
@@ -26,7 +23,7 @@
       </ul>
     </nav>
     <div class="nav__actions">
-      <a href="#appointment" class="btn btn--primary">Book Appointment</a>
+      <a href="../index.html" id="signinBtn" class="btn btn--primary">Sign in</a>
       <button class="nav__profile" id="profileBtn" aria-label="Profile">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="8" r="4"/>
@@ -37,9 +34,7 @@
   </div>
 </header>
 
-  <!-- ══════════════════════════════════════════
-       HERO
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════HERO══════════════════════════════════════════ -->
   <section class="hero" id="home">
     <div class="container hero__inner">
       <div class="hero__content">
@@ -95,9 +90,7 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       SERVICES
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════SERVICES══════════════════════════════════════════ -->
   <section class="services" id="services">
     <div class="container">
       <div class="services__head">
@@ -140,9 +133,7 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       DOCTORS
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════DOCTORS══════════════════════════════════════════ -->
   <section class="doctors" id="doctors">
     <div class="container">
       <div class="doctors__head">
@@ -239,9 +230,7 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       APPOINTMENT
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════APPOINTMENT══════════════════════════════════════════ -->
   <section class="appointment" id="appointment">
     <div class="container appointment__inner">
       <div class="appointment__info">
@@ -282,83 +271,88 @@
         </div>
       </div>
 
-      <form id="appointment-form" action="" method="post">
-        <div class="appt-form">
-          <div class="appt-form__title">📅 Book Your Appointment</div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="owner-name">Owner's Full Name</label>
-              <input type="text" id="owner-name" placeholder="e.g. Ana Reyes" />
+      <div class="appt-form-wrapper">
+        <form id="appointment-form" action="" method="post">
+          <div class="appt-form">
+            <div class="appt-form__title">📅 Book Your Appointment</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="owner-name">Owner's Full Name</label>
+                <input type="text" id="owner-name" placeholder="e.g. Ana Reyes" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" maxlength="11" />
+              </div>
+              <div class="form-group form-group--full">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="your@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="pet-name">Pet's Name</label>
+                <input type="text" id="pet-name" placeholder="e.g. Buddy" />
+              </div>
+              <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" />
+              </div>
+              <div class="form-group">
+                <label for="time">Preferred Time</label>
+                <select id="time">
+                  <option value="" disabled selected>Select time</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pet-type">Type of Pet</label>
+                <select id="pet-type">
+                  <option value="" disabled selected>Select type</option>
+                  <option>Dog</option>
+                  <option>Cat</option>
+                  <option>Bird</option>
+                  <option>Rabbit</option>
+                  <option>Reptile</option>
+                  <option>Guinea Pig</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="doctor">Preferred Veterinarian</label>
+                <select id="doctor"></select>
+                
+              </div>
+              <div class="form-group">
+                <label for="service">Service Needed</label>
+                <select id="service">
+                  <option value="" disabled selected>Select service</option>
+                  <option>Wellness Exam</option>
+                  <option>Vaccination</option>
+                  <option>Surgery Consultation</option>
+                  <option>Dental Cleaning</option>
+                  <option>Laboratory / Diagnostics</option>
+                  <option>Emergency</option>
+                  <option>Follow-up Visit</option>
+                </select>
+              </div>
+              <div class="form-group form-group--full">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" placeholder="Describe your pet's symptoms, concerns, or any other relevant information…"></textarea>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX" minlength="11" />
-            </div>
-            <div class="form-group form-group--full">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" placeholder="your@email.com" />
-            </div>
-            <div class="form-group">
-              <label for="pet-name">Pet's Name</label>
-              <input type="text" id="pet-name" placeholder="e.g. Buddy" />
-            </div>
-            <div class="form-group">
-              <label for="date">Preferred Date</label>
-              <input type="date" id="date" />
-            </div>
-            <div class="form-group">
-              <label for="time">Preferred Time</label>
-              <select id="time">
-                <option value="" disabled selected>Select time</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="pet-type">Type of Pet</label>
-              <select id="pet-type">
-                <option value="" disabled selected>Select type</option>
-                <option>Dog</option>
-                <option>Cat</option>
-                <option>Bird</option>
-                <option>Rabbit</option>
-                <option>Reptile</option>
-                <option>Guinea Pig</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="doctor">Preferred Veterinarian</label>
-              <select id="doctor"></select>
-              
-            </div>
-            <div class="form-group">
-              <label for="service">Service Needed</label>
-              <select id="service">
-                <option value="" disabled selected>Select service</option>
-                <option>Wellness Exam</option>
-                <option>Vaccination</option>
-                <option>Surgery Consultation</option>
-                <option>Dental Cleaning</option>
-                <option>Laboratory / Diagnostics</option>
-                <option>Emergency</option>
-                <option>Follow-up Visit</option>
-              </select>
-            </div>
-            <div class="form-group form-group--full">
-              <label for="notes">Additional Notes</label>
-              <textarea id="notes" placeholder="Describe your pet's symptoms, concerns, or any other relevant information…"></textarea>
+            <div class="form-submit">
+              <button class="btn btn--accent" type="submit">🐾 Request Appointment</button>
             </div>
           </div>
-          <div class="form-submit">
-            <button class="btn btn--accent" type="submit">🐾 Request Appointment</button>
-          </div>
+        </form>
+
+        <div id="apptOverlay">
+          <p>🔒 Please sign in to book an appointment</p>
         </div>
-      </form>
+      </div>
+
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       CONTACT
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════CONTACT══════════════════════════════════════════ -->
   <section class="contact" id="contact">
     <div class="container contact__inner">
       <div class="contact__info">
@@ -427,12 +421,12 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════════FOOTER══════════════════════════════════════════ -->
   <footer class="footer">
     <p>© 2024 <strong>PawCare Veterinary Clinic</strong> · 142 Mahogany Street, Pasig City, Philippines · All rights reserved.</p>
   </footer>
 <script src="../js/appointment_form.js"></script>
+<script src="../js/login.js"></script>
+<script src="/js/auth.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const router = express.Router()
 
 router.get('/admin-get-appointment-table', verifyToken ,admin_get_appointment_handler)
 router.get('/admin-get-appointment-table', (req, res) => {
-    console.log("ROUTE HIT ❗")
+    console.log("ROUTE HIT")
     res.send("OK")
 })
 
